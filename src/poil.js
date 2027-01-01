@@ -14,7 +14,7 @@ vec3 motif(vec3 p) { float b = smoothstep(.1, -.12, length(vec2(p.x, (p.y + .34)
   return c; }
 void main() { vec2 q = vU * uDens; q.x += .5 * step(1., mod(q.y, 2.)); vec2 c = floor(q), f = fract(q) - .5; f += (h2(c) - .5) * .5; float lg = .42 + .58 * h1(c + 3.7), d = length(f), ray = (1. - vH / lg) * .6, a = vH < .01 ? 1. : clamp((ray - d) / max(fwidth(d), .0008) + .5, 0., 1.); if (a < .1) discard;
   vec3 k = motif(vP) * (.84 + .32 * h1(c + 9.1)) * mix(.4, 1.12, smoothstep(0., .85, vH)), n = normalize(vN), v = normalize(vV); float l = dot(n, uL) * .5 + .5, bord = pow(1. - max(dot(n, v), 0.), 2.6) * vH;
-  vec3 r = k * (mix(uSolC, uCiel, n.y * .5 + .5) * .5 + uLum * l * l * .92) + bord * uLum * (k * .7 + .1) * .8; r = mix(r, vec3(dot(r, vec3(.35, .5, .15))) * vec3(.62, .55, .8), uGris); gl_FragColor = vec4(r, a);
+  vec3 r = k * (mix(uSolC, uCiel, n.y * .5 + .5) * .5 + uLum * l * l * .92) + bord * uLum * (k * .8 + .03) * .6; r = mix(r, vec3(dot(r, vec3(.35, .5, .15))) * vec3(.62, .55, .8), uGris); gl_FragColor = vec4(r, a);
 #include <colorspace_fragment>
 }`;
 /* boule faite de six carrés gonflés : les poils y sont répartis partout pareil */
@@ -30,7 +30,7 @@ function corpsPoilu(f, qualite) {
 /* ───────── Une créature ─────────
    f : { c: [couleur, ventre/taches, 3e], motif, sx, sy, sz, poire, cube, poil, yeux: 1|2|3, oeil, iris, pattes, oreilles, dents, sourcils, queue, houppe } */
 const HUMEURS = { // paupière haute, penchée, paupière basse, sourcil (hauteur, penché), bouche (largeur, ouverture, sourire, décalée)
-  calme: [-34, 0, -80, 0, 0, .27, 0, .55, 0], joie: [-46, 0, -34, .05, 0, .34, .26, .8, 0], rire: [-8, 4, 22, .07, -6, .38, .34, .95, 0], fache: [4, -24, -60, -.07, 26, .27, .12, -.75, 0], boude: [6, -12, -40, -.04, 16, .15, 0, -.95, 0], surprise: [-64, 0, -84, .12, 0, .13, .3, .1, 0], triste: [-14, 20, -60, .02, -22, .18, 0, -.9, 0], dort: [86, 0, 4, -.02, 0, .1, .05, .1, 0], malin: [10, -10, -30, .03, 12, .24, 0, .85, .09], effort: [12, -16, -8, -.07, 24, .25, .1, -.15, 0], gourmand: [-24, 0, -40, .05, 0, .3, .4, .5, 0], peur: [-62, 12, -80, .08, -20, .2, .12, -.5, 0], grimace: [-50, 0, 10, .09, 0, .3, .2, .9, .05],
+  calme: [-34, 0, -80, 0, 0, .27, 0, .55, 0], joie: [-46, 0, -34, .05, 0, .34, .26, .8, 0], rire: [-8, 4, 22, .07, -6, .38, .34, .95, 0], fache: [4, -24, -60, -.07, 26, .27, .12, -.75, 0], boude: [6, -12, -40, -.04, 16, .15, 0, -.95, 0], surprise: [-64, 0, -84, .12, 0, .13, .3, .1, 0], triste: [-14, 20, -60, .02, -22, .18, 0, -.9, 0], dort: [86, 0, 4, -.02, 0, .1, .05, .1, 0], malin: [10, -10, -30, .03, 12, .24, 0, .85, .09], effort: [-2, -16, -34, -.07, 24, .25, .1, -.15, 0], gourmand: [-24, 0, -40, .05, 0, .3, .4, .5, 0], peur: [-62, 12, -80, .08, -20, .2, .12, -.5, 0], grimace: [-50, 0, 10, .09, 0, .3, .2, .9, .05],
 };
 function creePatatras(f, { qualite = 2, chapeau } = {}) {
   f = { sx: 1, sy: 1, sz: .92, poil: .3, oeil: .25, yeux: 2, motif: 0, oreilles: '', ...f }; const g = new T.Group(), corps = new T.Group(), { poil, nu, S_ } = corpsPoilu(f, qualite), cs = f.c.map(c => new T.Color(c)), pc = f.pattes || '#3a2352', hJ = f.jambe ?? .3, tete = f.sy;
