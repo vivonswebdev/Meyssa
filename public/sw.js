@@ -1,5 +1,5 @@
 // Garde le jeu en mémoire pour jouer sans réseau. La version change à chaque assemblage : l'ancienne copie est alors remplacée.
-const VERSION = 'meyssa-47a458a834', JEU = ['./', 'three.min.js', 'police.css', 'manifest.webmanifest', 'icone-192.png'];
+const VERSION = 'meyssa-7b7c6d86ae', JEU = ['./', 'three.min.js', 'police.css', 'manifest.webmanifest', 'icone-192.png'];
 addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(JEU)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('meyssa-') && n !== VERSION).map(n => caches.delete(n)))).then(() => clients.claim())));
 addEventListener('fetch', e => {

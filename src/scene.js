@@ -40,7 +40,7 @@ function promene(c, dt) { if (c.occupe() || c.but === 'non') return; const p = c
 /* le rocher à casser */
 function creeRocher(x = 0, z = 0, s = 1, c = '#a89cc4') { const g = new T.Group(), a = atelier(); hz.graine((random() * 999) | 0); const R = (r, k) => Array.from({ length: 11 }, (_, i) => { const t = i / 11 * 2 * PI, q = r * hz(.84, 1.1); return [sin(t) * q * 1.05, max(-.72 * k, cos(t) * q * .96)]; }); a.pose(R(1.02, 1), new T.Color(c).multiplyScalar(.78), 0, .72, -.28, [0, 0, 0], 1, .24); a.pose(R(.96, 1), c, 0, .7, 0, [0, 0, 0], 1, .3); a.pose(R(.6, .8).map(p => [p[0] * .9, p[1] * .8]), new T.Color(c).lerp(new T.Color('#ffffff'), .3), .04, .76, .2, [0, 0, 0], 1, .1); g.add(a.fin()); g.position.set(x, 0, z); g.scale.setScalar(s); g.userData = { c, s }; SET.objets.add(g); return g; }
 /* une gamelle, une assiette, une part */
-const posePiece = (l, x, y, z, s = 1) => { const a = atelier(); for (const p of l) a.plein(...p); const g = a.fin(); g.position.set(x, y, z); g.scale.setScalar(s); SET.objets.add(g); return g; };
+const posePiece = (l, x, y, z, s = 1) => { const g = new T.Mesh(fuse(l), M.lisse); g.castShadow = true; g.position.set(x, y, z); g.scale.setScalar(s); SET.objets.add(g); return g; };
 
 /* ───────── La boucle ───────── */
 const suivis = []; // étiquettes accrochées à un endroit de la scène
