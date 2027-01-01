@@ -12,7 +12,7 @@ const BOSS_ = {
 };
 /* ce qu'ils tiennent : accroché au bras droit */
 const ARMES = { plumeau: () => [[CY(.05, .05, 1.1, 10), '#ffc53d', [0, -.55, 0]], ...plumes_(9, -1.25, .17), ...plumes_(5, -1.5, .06)], gloutard: () => [[CY(.055, .055, 1.5, 10), ['#8fa0d8', '#eaf0ff'], [0, -.7, 0]], [boite(.42, .2, .08, .3), '#dfe6ff', [0, -1.5, 0]], ...[-1, 0, 1].map(i => [K(.035, .42), '#dfe6ff', [i * .16, -1.74, 0]])], chut: () => [[CY(.03, .03, .5, 8), '#ffc53d', [0, -.2, 0]], [CY(.2, .24, .42, 8), ['#ffc53d', '#fff6c8'], [0, -.6, 0]], [CO(.26, .18, 8), '#b87a1c', [0, -.32, 0]], [CY(.26, .26, .06, 8), '#b87a1c', [0, -.84, 0]]] };
-const pv_ = { plumeau: 54, marches: 66, gloutard: 74, essorox: 80, canard: 88, chut: 108 };
+const pv_ = { plumeau: 54, canard: 66, essorox: 74, gloutard: 80, marches: 84, chut: 108 };
 
 function dresse(C, j, nom, suite) {
   const { L, H, D } = C, sur = C.o.sur || (() => {}), liste = suite ? [...suite] : [nom], aJeter = new Set(); let b = null, gen = null, no = 0, tBonus = 9, mort = null;

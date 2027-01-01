@@ -1,15 +1,15 @@
 # Meyssa, la reine des bêtises
 
-Un jeu d'action pour Meyssa, dans la famille de ceux de ses frères. Il est minuit à l'hôtel Burj : dans son rêve, chaque chambre cache un monstre en pyjama. Elle sonne aux portes, elle court, elle se cache, et elle file par l'ascenseur. Aucun calcul : juste jouer.
+Un jeu d'action pour Meyssa, dans la famille de ceux de ses frères. Il est minuit à l'hôtel Burj : dans son rêve, chaque chambre cache un monstre en pyjama. Elle sonne aux portes, elle court, elle se cache, et elle descend toute la tour jusqu'à la grande porte. Aucun calcul : juste jouer.
 
-- **Six étages, 48 chambres** : le couloir des chambres, la galerie, le restaurant, la laverie, la piscine, et tout en haut. Chaque étage a son décor, ses monstres et son boss.
-- **Le grand jeu** : sonner, tout renverser, dessiner des moustaches, chiper les doudous, crier BOUH !, foncer en chariot à bagages, lancer des oreillers, se cacher dans les paniers. Attrapée ? On se débat en tapant vite.
-- **Quatre autres façons de jouer** : la course dans les couloirs (et sur l'escalator, et dans le toboggan à linge), l'ascenseur où tout le monde veut monter, la bataille de tartes, et les combats de boss.
+- **Six étages, 48 chambres**, de haut en bas : les chambres (25), la piscine (P13), la laverie (P8), les restaurants (P4), la galerie et ses escalators (P2), la grande porte (GF), avec une course au parking (-2). Chaque étage a son décor, ses monstres et son boss ; son nom est écrit au-dessus de l'ascenseur.
+- **Le grand jeu** : sonner, tout renverser, dessiner des moustaches, chiper les doudous (parfois sur la pointe des pieds), crier BOUH !, foncer en chariot à bagages, lancer des oreillers, se cacher dans les paniers. Attrapée ? On se débat en tapant vite.
+- **Quatre autres façons de jouer** : la course dans les couloirs (et sur l'escalator, dans le toboggan, au parking), l'ascenseur farceur qui s'arrête où il veut, la bataille de tartes, et les combats de boss.
 - **Huit jeux libres**, dont un à deux sur le même écran avec Kays ou Naël.
 - **Garde-robe** payée en bonbons ramassés (aucun achat), **carnet de bêtises**, trois difficultés.
 - Français, néerlandais, anglais, arabe. iPhone, iPad, ordinateur, manette de jeu, debout ou couché.
 
-L'univers, les personnages, la musique et les bruitages sont originaux. L'hôtel est inventé : aucun lieu réel n'est montré. Aucune photo, aucun nom de famille, aucun suivi. La progression reste dans le navigateur de l'appareil.
+L'univers, les personnages, la musique et les bruitages sont originaux. L'hôtel est inventé : pas de nom ni de logo d'hôtel réel, aucun lieu de culte, et les bêtises restent dans l'hôtel. Aucune photo, aucun nom de famille, aucun suivi. La progression reste dans le navigateur de l'appareil.
 
 ## Lancer
 
@@ -35,4 +35,15 @@ Le code est dans `src/`, sans bibliothèque à part three.js (fourni dans `publi
 
 ## Essais
 
-Servir le dossier `public` sur le port 8141, puis `node tests/<nom>.mjs` : `textes` (quatre langues complètes), `robot` (un joueur automatique fait les 48 chambres et les jeux libres), `doigt` (vrais appuis de doigt), `vues` (regarder un écran).
+Servir le dossier `public` sur le port 8141, puis `node tests/<nom>.mjs` :
+
+| Essai | Ce qu'il vérifie |
+|---|---|
+| `textes` | les quatre langues sont complètes |
+| `faisable` | chaque mission a assez d'objets, tous atteignables |
+| `robot [force] [de] [à] [langue] [difficulté]` | un joueur automatique fait les 48 chambres et les jeux libres ; `NUL=1` : il ne se débat jamais, pour vérifier les défaites |
+| `boss [essais]` | combien de combats gagnés dans chaque difficulté |
+| `doigt [largeur] [hauteur]` | de vrais appuis de doigt |
+| `tailles [tailles] [langues] [écrans]` | rien ne dépasse, rien ne se chevauche |
+| `memoire`, `sons`, `horsligne` | mémoire stable, aucun son muet ou trop fort, relance sans réseau |
+| `vues` | regarder un écran |

@@ -1,5 +1,7 @@
 # Meyssa, la patronne des Patatras
 
+> Le dépôt contient deux jeux. Celui-ci, pour compter, est à la racine. L'autre, « Meyssa, la reine des bêtises », un jeu d'action sans calcul, est dans [`hotel/`](hotel/README.md) et en ligne sur https://meyssa-hotel.vercel.app.
+
 Un jeu pour apprendre à compter, fait pour Meyssa. Les Patatras sont de petites créatures en fourrure, trop bruyantes, trop têtues, trop maladroites : personne n'en veut. Meyssa leur ouvre un refuge, et c'est elle la patronne. Chaque défaut devient un pouvoir : celui qui tape sur tout casse les rochers.
 
 - **Compter fait avancer le chantier** : réunir des pierres pour casser un rocher, sauter au bon endroit sur un pont, remplir des gamelles, partager des crêpes, payer, rendre la monnaie, régler l'horloge… Quatorze façons de compter.
