@@ -83,8 +83,8 @@ body[data-ecran=accueil] #accueil :is(button), body[data-ecran=travail] #travail
 @media (min-aspect-ratio: 1/1) and (max-height: 385px) { .panneau_ { gap: 2px; } .bt.gros { min-height: 42px; font-size: 23px; } #pastilles button { height: 29px; } .nav .ct.lieu { padding: 2px 4px; } .bt { min-height: 38px; } .choixN .bt { min-height: 46px; font-size: 28px; } .horloge { width: 148px; } #travail { gap: 6px 14px; } }
 @media (max-width: 350px) { .coins { max-width: 104px; } .rond { width: 42px; height: 42px; } .puce { font-size: 16px; padding: 4px 8px; } .suite_ { gap: 4px; } .suite_ .ct { width: 53px; height: 60px; font-size: 25px; } .rangs_ { gap: 6px; } .rangs_ .bt { width: 66px; font-size: 27px; } .duo { gap: 8px; } .duo .pierre { width: 58px; height: 48px; font-size: 24px; } .duo .paf { min-height: 50px; font-size: 27px; } }
 /* l'arabe a des lettres plus hautes */
-[dir=rtl] .bt, [dir=rtl] .lieu { line-height: 1; }
-@media (min-aspect-ratio: 1/1) and (max-height: 520px) { [dir=rtl] .panneau_ { gap: 2px; } [dir=rtl] .bt { min-height: 38px; padding-block: 2px 4px; } [dir=rtl] .bt.gros { min-height: 44px; } [dir=rtl] #enonce .mot { font-size: .8em; } [dir=rtl] .horloge { width: 148px; } }
+[dir=rtl] .bt, [dir=rtl] .lieu { line-height: 1; } #aide svg, .ponton svg { direction: ltr; }
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) { [dir=rtl] .panneau_ { gap: 1px; } [dir=rtl] #pastilles button { height: 27px; } [dir=rtl] .nav .rond { width: 36px; height: 36px; } [dir=rtl] .bt { min-height: 38px; padding-block: 2px 4px; } [dir=rtl] .bt.gros { min-height: 44px; } [dir=rtl] #enonce .mot { font-size: .8em; } [dir=rtl] .horloge { width: 148px; } }
 </style>
 </head>
 <body data-ecran="">
