@@ -2,7 +2,7 @@
 window.pilote = (() => {
   const S = { fort: .8, t: 0, ta: 0, fuite: null, tf: 0, rien: 0 }; const { hypot, atan2, sin, cos, floor, min, max, random, abs } = Math;
   const voisins = (P, x, z, ouv) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]].map(([i, j]) => [x + i, z + j]).filter(([a, b]) => a >= 0 && b >= 0 && a < P.L && b < P.H && !P.plein?.[a + b * P.L]);
-  function versLe(j, C, x, z) { const P = C.P, F = distances(P, x, z, S.F ||= new Int16Array(4000), (a, b) => { const d = C.N.portes.find(q => q.p.px === a && q.p.pz === b); return !!d?.ouv; }), q = C.outils.piste({ x: j.x, z: j.z, ouv: (a, b) => !!C.N.portes.find(q => q.p.px === a && q.p.pz === b)?.ouv }, F); return q && hypot(x - j.x, z - j.z) > 1.1 ? q : [x, z]; }
+  function versLe(j, C, x, z) { const P = C.P, ouv = (a, b) => { const d = C.N.portes.find(q => q.p.px === a && q.p.pz === b), p = d?.p; return !!d && (d.ouv || (j.x > p.x && j.x < p.x + p.l && j.z > p.z && j.z < p.z + p.h)); }, F = distances(P, x, z, S.F ||= new Int16Array(4000), ouv), q = C.outils.piste({ x: j.x, z: j.z, ouv }, F); return q && hypot(x - j.x, z - j.z) > 1.1 ? q : [x, z]; }
   function dir(j, x, z, m, k = 1) { const dx = x - j.x, dz = z - j.z, h = hypot(dx, dz) || 1; m.x = dx / h * k; m.z = dz / h * k; }
   function chasse(C, i, dt) {
     const j = C.J[i], m = manettes[i]; S.ta -= dt; if (!j || C.fini) { m.x = m.z = 0; return; } if (j.etat === 'attrapee') { if (S.ta < 0 && !S.nul) { S.ta = .09 + (1 - S.fort) * .25 * random(); C.action(i); } return; } if (j.etat === 'cache') { m.x = m.z = 0; if (!C.chasse && j.tc > 1.4 || j.tc > 9) C.action(i); return; } if (j.etat === 'absente') { m.x = m.z = 0; return; }
