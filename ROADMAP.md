@@ -20,4 +20,4 @@ Point de retour : première version complète, commit `cd23ee7`.
 | Consignes lues à voix haute (voix de l'appareil) | IMPLÉMENTÉ NON VÉRIFIÉ | La voix dépend du téléphone : à essayer en vrai, surtout le néerlandais |
 | Jeu sans réseau et icône sur l'écran d'accueil | IMPLÉMENTÉ NON VÉRIFIÉ | `tests/horsligne.mjs` : relancé réseau coupé sur la copie locale. À essayer en ligne, en mode avion |
 | Toucher et fluidité sur un vrai iPhone ou iPad | IMPLÉMENTÉ NON VÉRIFIÉ | Le jeu baisse seul sa qualité d'image s'il rame. À essayer en vrai |
-| Site Vercel, mis à jour à chaque envoi sur `main` | EN COURS | Prochaine action : créer le projet et comparer la page en ligne à celle testée |
+| Site Vercel, mis à jour à chaque envoi sur `main` | TERMINÉ ET TESTÉ | https://meyssa-patatras.vercel.app (dépôt `vivonswebdev/Meyssa`) : page en ligne identique à celle testée, ouverte dans un vrai navigateur (Mac M4), premier chantier lancé, 6 à 7 ms de calcul par image en 2048×1536 |
