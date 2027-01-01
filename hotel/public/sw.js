@@ -1,5 +1,5 @@
 /* Copie hors ligne : la page d'abord depuis le réseau (pour recevoir les nouveautés), sinon la copie gardée dans l'appareil. */
-const NOM = 'meyssa-hotel-cf2c15c063', FICHIERS = ['./', 'three.min.js', 'police.css', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
+const NOM = 'meyssa-hotel-532992578b', FICHIERS = ['./', 'three.min.js', 'police.css', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NOM).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('meyssa-hotel-') && k !== NOM).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return; const page = r.mode === 'navigate'; e.respondWith((async () => { const c = await caches.open(NOM), garde = await c.match(page ? './' : r, { ignoreSearch: true }); if (!page && garde) return garde; try { const n = await fetch(r); if (n.ok) c.put(page ? './' : r, n.clone()); return n; } catch (x) { if (garde) return garde; throw x; } })()); });

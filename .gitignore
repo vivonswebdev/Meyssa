@@ -1,4 +1,4 @@
 node_modules
-tests/captures
+**/tests/captures
 .vercel
 labo
