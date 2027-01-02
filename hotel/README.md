@@ -44,6 +44,7 @@ Servir le dossier `public` sur le port 8141, puis `node tests/<nom>.mjs` :
 | `robot [force] [de] [à] [langue] [difficulté]` | un joueur automatique fait les 48 chambres et les jeux libres ; `NUL=1` : il ne se débat jamais, pour vérifier les défaites |
 | `boss [essais]` | combien de combats gagnés dans chaque difficulté |
 | `doigt [largeur] [hauteur]` | de vrais appuis de doigt |
+| `joystick [largeur] [hauteur]` | le joystick avec de vrais appuis à plusieurs doigts : il suit le pouce, change de sens aussitôt, sert dans les courses et à deux |
 | `tailles [tailles] [langues] [écrans]` | rien ne dépasse, rien ne se chevauche |
 | `memoire`, `sons`, `horsligne` | mémoire stable, aucun son muet ou trop fort, relance sans réseau |
 | `vues` | regarder un écran |
