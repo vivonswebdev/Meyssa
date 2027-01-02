@@ -14,7 +14,8 @@ En ligne : https://meyssa-hotel.vercel.app (chaque envoi sur `main` met le site 
 | Toutes les tailles d'écran | TERMINÉ ET TESTÉ | `tailles` : du petit téléphone (320 × 568) à l'ordinateur, debout et couché, 26 écrans |
 | Quatre langues | IMPLÉMENTÉ NON VÉRIFIÉ | complètes et sans dépassement ; pas relues par quelqu'un dont c'est la langue (écriture arabe de Kays et Naël à confirmer) |
 | Musique et bruitages | IMPLÉMENTÉ NON VÉRIFIÉ | `sons` : aucun son muet ni trop fort ; personne ne les a encore écoutés |
-| Mémoire, relance sans réseau | TERMINÉ ET TESTÉ | `memoire` : stable après six tours ; `horsligne` : ok |
+| Mémoire | TERMINÉ ET TESTÉ | `memoire` : stable après six tours |
+| Jeu sans Internet | IMPLÉMENTÉ NON VÉRIFIÉ sur un vrai iPhone | Tout le jeu est gardé dans l'appareil dès la première ouverture, un petit mot le dit sur l'accueil. `tests/horsligne.mjs` (Chrome, 2 janvier 2027) : réseau muet (page en 2,6 s), réseau en panne, réseau coupé puis partie lancée, aucun fichier manquant. Prochaine action : mode avion sur un iPhone |
 | Vrai iPhone, vrai iPad | À FAIRE | testé en simulation et dans un navigateur sur Mac |
 
 ## Prochaine action

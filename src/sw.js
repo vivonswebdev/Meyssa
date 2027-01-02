@@ -4,6 +4,7 @@ addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.ad
 addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('meyssa-') && n !== VERSION).map(n => caches.delete(n)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  // la page : le réseau d'abord, pour avoir toujours la dernière version, sinon la copie ; le reste : la copie d'abord
-  e.respondWith(r.mode === 'navigate' ? fetch(r).catch(() => caches.match('./')) : caches.match(r).then(x => x || fetch(r)));
+  if (r.mode !== 'navigate') return e.respondWith(caches.match(r, { ignoreSearch: true }).then(x => x || fetch(r)));
+  // la page : la dernière version si Internet répond en moins de 2,5 secondes, sinon tout de suite la copie gardée dans l'appareil
+  e.respondWith((async () => { const garde = await caches.match('./'); if (!garde) return fetch(r); try { const n = await Promise.race([fetch(r), new Promise((_, non) => setTimeout(non, 2500, new Error('réseau trop lent')))]); return n.ok || n.type === 'opaqueredirect' ? n : garde; } catch { return garde; } })());
 });

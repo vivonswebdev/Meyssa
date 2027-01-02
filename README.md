@@ -56,7 +56,7 @@ Servir `public/` sur le port 8127, installer Playwright (`npm i -D playwright`),
 | `textes` | les quatre langues sont complètes |
 | `sons` | niveau de chaque son (personne n'écoute : ce test ne juge pas la musique) |
 | `memoire` | la mémoire graphique ne grossit pas |
-| `horsligne` | le jeu se relance sans réseau, une fois hébergé sur un site |
+| `horsligne` | tout le jeu marche sans Internet après une première ouverture (réseau muet, en panne, coupé) |
 
 ## Licences
 

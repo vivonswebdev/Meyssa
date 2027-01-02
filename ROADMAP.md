@@ -18,6 +18,6 @@ Point de retour : première version complète, commit `cd23ee7`.
 | Mémoire graphique | TERMINÉ ET TESTÉ | `tests/memoire.mjs` : stable après 168 chantiers et deux tours des menus |
 | Sons et musique fabriqués par le jeu | IMPLÉMENTÉ NON VÉRIFIÉ | `tests/sons.mjs` : aucun son muet ni trop fort. Personne ne les a écoutés : à écouter sur un vrai appareil |
 | Consignes lues à voix haute (voix de l'appareil) | IMPLÉMENTÉ NON VÉRIFIÉ | La voix dépend du téléphone : à essayer en vrai, surtout le néerlandais |
-| Jeu sans réseau et icône sur l'écran d'accueil | IMPLÉMENTÉ NON VÉRIFIÉ | `tests/horsligne.mjs` : relancé réseau coupé sur la copie locale. À essayer en ligne, en mode avion |
+| Jeu sans Internet | IMPLÉMENTÉ NON VÉRIFIÉ sur un vrai iPhone | Tout le jeu est gardé dans l'appareil dès la première ouverture, un petit mot le dit sur l'accueil. `tests/horsligne.mjs` (Chrome, 2 janvier 2027) : réseau muet (page en 2,6 s), réseau en panne, réseau coupé puis partie lancée, aucun fichier manquant. Prochaine action : mode avion sur un iPhone |
 | Toucher et fluidité sur un vrai iPhone ou iPad | IMPLÉMENTÉ NON VÉRIFIÉ | Le jeu baisse seul sa qualité d'image s'il rame. À essayer en vrai |
 | Site Vercel, mis à jour à chaque envoi sur `main` | TERMINÉ ET TESTÉ | https://meyssa-patatras.vercel.app (dépôt `vivonswebdev/Meyssa`) : page en ligne identique à celle testée, ouverte dans un vrai navigateur (Mac M4), premier chantier lancé, 6 à 7 ms de calcul par image en 2048×1536 |
