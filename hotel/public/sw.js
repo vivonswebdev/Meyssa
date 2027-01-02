@@ -1,5 +1,5 @@
 /* Copie hors ligne : la page d'abord depuis le réseau (pour recevoir les nouveautés), sinon la copie gardée dans l'appareil. */
-const NOM = 'meyssa-hotel-5e1f878ee5', FICHIERS = ['./', 'three.min.js', 'police.css', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
+const NOM = 'meyssa-hotel-9a8358f06f', FICHIERS = ['./', 'three.min.js', 'police.css', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NOM).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('meyssa-hotel-') && k !== NOM).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 addEventListener('fetch', e => {
